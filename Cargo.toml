@@ -1,0 +1,22 @@
+[package]
+name = "nonpoison"
+version = "1.0.0"
+description = "Non-poisoning synchronization primitives"
+license = "MIT"
+authors = ["Purpzie"]
+repository = "https://github.com/Purpzie/nonpoison"
+include = ["src", "README.md", "LICENSE"]
+edition = "2024"
+
+[dependencies]
+serde = { optional = true, version = "1.0.230", features = ["std"], default-features = false }
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+rustdoc-args = [
+	"--generate-link-to-definition",
+	"--generate-macro-expansion",
+	"--extern-html-root-url=core=https://doc.rust-lang.org",
+	"--extern-html-root-url=alloc=https://doc.rust-lang.org",
+	"--extern-html-root-url=std=https://doc.rust-lang.org",
+]
